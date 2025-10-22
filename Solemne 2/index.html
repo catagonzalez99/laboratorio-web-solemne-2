@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solemne2-Reloj</title>
+    <style>
+        body{
+            background-color: rgb(19, 18, 18);
+            border: 0px;
+        }
+
+        .borde{
+            width: 500px;
+            height: 500px;
+            border: 5px solid hotpink;
+            border-radius: 50%;
+            margin: auto;
+            position: relative;
+        }
+
+        .punto{
+            width: 20px;
+            height: 20px;
+            background-color: pink;
+            border-radius: 50%;
+            position: absolute;
+            top: 250px;
+            left: 240px;
+        }
+
+        .hora{
+            font-size: 30px;
+            font-weight: bold;
+            color: white;
+            position: absolute;
+        }
+
+        .hora-1{
+            top: 40px;
+            right: 130px;
+        }
+
+        .hora-2{
+            top: 125px;
+            right: 45px;
+        }
+
+        .hora-3{
+            top: 235px;
+            right: 10px;
+        }
+
+        .hora-4{
+            top: 345px;
+            right: 45px;
+        }
+
+        .hora-5{
+            top: 430px;
+            right: 130px;
+        }
+
+        .hora-6{
+            bottom: 10px;
+            left: 240px;
+        }
+
+        .hora-7{
+            top: 430px;
+            left: 130px;
+        }
+
+        .hora-8{
+            top: 345px;
+            left: 45px;
+        }
+
+        .hora-9{
+            top: 235px;
+            left: 10px;
+        }
+
+        .hora-10{
+            top: 125px;
+            left: 45px;
+        }
+
+        .hora-11{
+            top: 40px;
+           left: 130px;
+        }
+
+        .hora-12{
+            top: 10px;
+            left: 235px;
+        }
+
+        .minutoContenedor{
+            width: 400px;
+            height: 400px;
+            position: absolute;
+            top: 60px;
+            left: 50px;
+            border-radius: 50%;
+        }
+
+        .minuto{
+            width: 4px;
+            height: 200px;
+            background-color: pink;
+            position: absolute;
+            left: 190px;           
+        }
+
+         .horasContenedor{
+            width: 300px;
+            height: 300px;
+            position: absolute;
+            top: 110px;
+            left: 100px;
+            border-radius: 50%;
+        }
+
+        .horas{
+            width: 4px;
+            height: 150px;
+            background-color: pink;
+            position: absolute;
+            left: 140px;           
+        }
+
+         .segundosContenedor{
+            width: 400px;
+            height: 400px;
+            position: absolute;
+            top: 60px;
+            left: 50px;
+            border-radius: 50%;
+        }
+
+        .segundos{
+            width: 2px;
+            height: 200px;
+            background-color: rgb(199, 11, 42);
+            position: absolute;
+            left: 190px;  
+         }
+
+
+    .circle, .circle div {
+    width:10px; 
+    height: 400px;
+    position:absolute;
+    left:50%; 
+    top: 60px;
+   
+}
+    .circle:before, .circle div:before {
+    content:'';
+    display:block;
+    width:5px; 
+    height:5px;
+    border-radius: 50%;
+    background-color: hotpink;
+}
+    .circle div {
+    top:0px; left:0px;
+    -webkit-transform : rotate(6deg);
+    -ms-transform : rotate(6deg);
+    transform : rotate(6deg);
+}
+
+    </style>
+</head>
+<body>
+    <div class="borde">
+        <div class="punto"></div>
+        <div class="hora hora-1">1</div>
+        <div class="hora hora-2">2</div>
+        <div class="hora hora-3">3</div>
+        <div class="hora hora-4">4</div>
+        <div class="hora hora-5">5</div>
+        <div class="hora hora-6">6</div>
+        <div class="hora hora-7">7</div>
+        <div class="hora hora-8">8</div>
+        <div class="hora hora-9">9</div>
+        <div class="hora hora-10">10</div>
+        <div class="hora hora-11">11</div>
+        <div class="hora hora-12">12</div>
+
+      
+
+        <div class="minutoContenedor" id="minuto-barra">
+            <div class="minuto"></div>
+        </div>
+
+        <div class="horasContenedor" id="hora-barra">
+            <div class="horas"></div>
+        </div>
+
+        <div class="segundosContenedor" id="segundo-barra">
+            <div class="segundos"></div>
+        </div>
+    </div>
+
+     <div class="circle">
+    <div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div>
+    <div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div>
+    <div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div></div>
+    </div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div>
+    
+    <script>
+        var second = 0;
+        var minute = 0;
+        var hour = 0;
+        var d = new Date();
+
+        setInterval(
+            function() {
+                d = new Date ();
+                second = d.getSeconds() * 6;
+                minute = d.getMinutes() * 6; 
+                hour = d.getHours() * 30;
+
+                document.getElementById("segundo-barra").style.transform = "rotate(" + second + "deg)";
+                document.getElementById("minuto-barra").style.transform = "rotate(" + minute + "deg)";
+                document.getElementById("hora-barra").style.transform = "rotate(" + hour + "deg)";
+            }
+        ),1000
+
+    </script>
+</body>
+</html>
